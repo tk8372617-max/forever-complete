@@ -1,0 +1,136 @@
+/* Scoped to Top Picks on the Forever home page. */
+.ftp-section, .ftp-section * { box-sizing: border-box; }
+.ftp-section {
+  width: 85%;
+  max-width: 1440px;
+  margin: clamp(48px, 6vw, 96px) auto;
+  color: #252323;
+  font-family: Outfit, Arial, sans-serif;
+}
+.ftp-section h2 {
+  margin: 0;
+  text-align: center;
+  color: #262321;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 3.6vw, 52px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -1.2px;
+}
+.ftp-section h2 span { color: #997561; font-style: italic; }
+.ftp-tabs {
+  margin: 25px auto 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.ftp-section .ftp-tab {
+  border: 1px solid #e5ded8;
+  background: #fff;
+  color: #504843;
+  padding: 10px 22px;
+  font: 500 13px/1.5 Outfit, Arial, sans-serif;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.ftp-section .ftp-tab:hover { border-color: #b69175; }
+.ftp-section .ftp-tab.ftp-active {
+  color: #fff;
+  border-color: #956c55;
+  background: #956c55;
+}
+.ftp-section :is(a, button):focus-visible { outline: 2px solid #956c55; outline-offset: 3px; }
+.ftp-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.7vw, 26px);
+  align-items: start;
+}
+.ftp-card { min-width: 0; margin: 0; background: #fff; }
+.ftp-media {
+  position: relative;
+  overflow: hidden;
+  background: #f0eeeb;
+  aspect-ratio: 4 / 5.6;
+}
+.ftp-media > a { display: block; width: 100%; height: 100%; overflow: hidden; }
+.ftp-section .ftp-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform .4s ease;
+}
+.ftp-media > a:hover .ftp-image { transform: scale(1.045); }
+.ftp-section .ftp-media .ff-save-button {
+  top: 12px; right: 12px; width: 36px; height: 36px;
+  display: grid; place-items: center; padding: 0; border-radius: 50%;
+  border: 1px solid #e4dfda; background: #fff; color: #282321;
+}
+.ftp-section .ff-save-button.ff-is-saved { color: #a54e69; }
+.ftp-section .ff-heart-icon { font: 26px/1 Arial, sans-serif; }
+.ftp-discount {
+  position: absolute; top: 12px; left: 12px;
+  padding: 6px 9px; background: #956c55; color: #fff;
+  font-size: 11px; font-weight: 600;
+}
+.ftp-info { padding: 14px 1px 5px; }
+.ftp-product-row { display: flex; gap: 9px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.ftp-section .ftp-name {
+  flex: 1 1 100px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: clamp(12px, 1.1vw, 16px);
+  line-height: 1.4;
+  font-weight: 500;
+  color: #2a2725;
+  text-decoration: none;
+}
+.ftp-section .ftp-name:hover { text-decoration: underline; }
+.ftp-price { display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; color: #78523c; font-size: 14px; }
+.ftp-price strong { font-weight: 600; }
+.ftp-price del { font-size: 11px; color: #79736e; }
+.ftp-section .ftp-rating { margin: 6px 0 0; color: #90631d; font-size: 12px; }
+.ftp-rating span { color: #716b67; }
+.ftp-sizes { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.ftp-sizes span {
+  display: grid; place-items: center; min-width: 27px; min-height: 25px;
+  border: 1px solid #e1dcd6; color: #55504a; padding: 3px 5px; font-size: 10px;
+}
+.ftp-empty {
+  min-height: 160px; display: grid; place-items: center;
+  text-align: center; padding: 20px; background: #f8f6f3; color: #66605b;
+}
+.ftp-section .ftp-view-all {
+  display: flex; align-items: center; justify-content: center; gap: 24px;
+  width: fit-content; margin: 32px auto 0; padding: 14px 27px;
+  min-height: 44px; background: #252321; color: white; text-decoration: none;
+  font-size: 12px; letter-spacing: 1px; font-weight: 500; text-transform: uppercase;
+  border: 1px solid #252321; transition: background .2s, color .2s;
+}
+.ftp-section .ftp-view-all:hover { background: #fff; color: #252321; }
+@media (max-width: 992px) {
+  .ftp-section { width: 92%; }
+  .ftp-product-row { flex-direction: column; gap: 5px; }
+  .ftp-section .ftp-name { flex: auto; }
+  .ftp-price { flex-direction: row; align-items: baseline; gap: 7px; }
+}
+@media (max-width: 700px) {
+  .ftp-section { width: calc(100% - 28px); margin: 49px auto; }
+  .ftp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+  .ftp-tabs { gap: 5px; margin: 19px auto 23px; }
+  .ftp-section .ftp-tab { padding: 9px 11px; font-size: 11px; }
+  .ftp-section h2 { letter-spacing: -.5px; }
+  .ftp-info { padding-top: 10px; }
+  .ftp-section .ftp-media .ff-save-button { top: 8px; right: 8px; width: 31px; height: 31px; }
+  .ftp-section .ff-heart-icon { font-size: 22px; }
+  .ftp-discount { top: 8px; left: 8px; font-size: 10px; padding: 5px 7px; }
+  .ftp-section .ftp-view-all { margin-top: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ftp-section *, .ftp-section *::before, .ftp-section *::after { transition: none !important; }
+}

@@ -1,0 +1,996 @@
+/* Scoped Forever storefront design */
+.ff-product-card, .ff-product-card *, .ff-section, .ff-section *,
+.ff-offer, .ff-offer *, .ff-wishlist-nav {
+  box-sizing: border-box;
+  font-family: Outfit, Arial, sans-serif;
+}
+.ff-section { width: 85%; max-width: 1440px; margin: 68px auto; }
+.ff-section-heading { margin-bottom: 22px; }
+.ff-section-heading h1, .ff-section-heading h2 {
+  margin: 0; color: #92969f; font-size: clamp(23px, 2.5vw, 36px); font-weight: 500;
+}
+.ff-section-heading h1 span, .ff-section-heading h2 span { color: #252525; font-weight: 600; }
+.ff-section-heading p { color: #696969; margin: 8px 0 0; font-size: 14px; }
+.ff-product-card {
+  display: flex; flex-direction: column; width: 100%; min-width: 0; margin: 0 !important;
+  border: 1px solid #e3e3e3; background: #fff; color: #222; text-decoration: none;
+}
+.ff-product-card .ff-product-media { position: relative; background: #f2f1ef; overflow: hidden; }
+.ff-product-card .ff-product-media > a { display: block; overflow: hidden; text-decoration: none; }
+.ff-product-card .ff-product-image, .ff-product-card .ff-image-missing {
+  width: 100%; aspect-ratio: 4/5; display: block; object-fit: cover; object-position: center top;
+  transition: transform .3s ease;
+}
+.ff-product-card .ff-product-media > a:hover img { transform: scale(1.05); }
+.ff-image-missing { display: grid !important; place-items: center; min-height: 80px; background: #efefed; color: #777; font-size: 12px; }
+.ff-save-button {
+  position: absolute; top: 9px; right: 9px; width: 38px; height: 38px; display: grid; place-items: center;
+  border: 1px solid #ddd; border-radius: 50%; background: #fff; color: #282828; padding: 0; z-index: 1;
+}
+.ff-heart-icon { font: 27px/1 Arial, sans-serif; color: inherit; }
+.ff-save-button.ff-is-saved { color: #aa4766; }
+.ff-product-sale { position: absolute; top: 10px; left: 9px; background: #252525; color: white; padding: 5px 8px; font-size: 11px; }
+.ff-product-card .ff-product-info { padding: 12px; display: flex; flex-direction: column; gap: 9px; }
+.ff-product-card .ff-product-name { min-height: 2.65em; color: #282828; font-size: clamp(12px,1.08vw,16px); line-height: 1.35; text-decoration: none; overflow-wrap: anywhere; }
+.ff-product-card .ff-product-name:hover { text-decoration: underline; }
+.ff-product-prices { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.ff-product-card .ff-product-prices strong { font-size: 15px; color: #171717; font-weight: 600; margin: 0; }
+.ff-product-prices del, .ff-detail-price del { color: #787878; font-weight: 400; font-size: 0.8em; }
+.ff-product-rating, .ff-stars { color: #916220; font-size: 13px; }
+/* =========================================
+   FOREVER SPECIAL OFFER BANNER
+========================================= */
+
+.ff-offer {
+  width: 85%;
+  max-width: 1440px;
+  margin: 70px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #292622;
+  border-radius: 8px;
+  overflow: hidden;
+  min-height: 450px;
+}
+
+
+/* =============== Left Content =============== */
+
+.ff-offer-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 60px;
+}
+
+.ff-offer-copy p {
+  color: #e8d8bc;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  margin: 0 0 20px;
+}
+
+.ff-offer-copy h2 {
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: clamp(35px, 5vw, 76px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -2px;
+  margin: 0 0 30px;
+}
+
+
+/* =============== Shop Now Button =============== */
+
+.ff-offer-copy .ff-light-button {
+  width: 100%;
+  max-width: 420px;
+  min-height: 52px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+
+  background: #ffffff;
+  color: #222222;
+
+  border: 1px solid #ffffff;
+  border-radius: 5px;
+
+  padding: 14px 25px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: all 0.3s ease;
+}
+
+.ff-offer-copy .ff-light-button:hover {
+  background: transparent;
+  color: #ffffff;
+  border-color: #ffffff;
+  text-decoration: none;
+}
+
+
+/* =============== Right Side Images =============== */
+
+.ff-offer-photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  height: clamp(450px, 36vw, 620px);
+  min-height: 0;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.ff-offer-photos.ff-offer-single {
+  grid-template-columns: 1fr;
+}
+
+.ff-offer-photos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.5s ease;
+}
+
+.ff-offer-photos img:hover {
+  transform: scale(1.03);
+}
+
+
+/* =============== Tablet Responsive =============== */
+
+@media (max-width: 992px) {
+
+  .ff-offer {
+    width: 92%;
+    margin: 50px auto;
+    min-height: 380px;
+  }
+
+  .ff-offer-copy {
+    padding: 35px;
+  }
+
+  .ff-offer-copy h2 {
+    font-size: 45px;
+  }
+
+  .ff-offer-photos {
+    height: 400px;
+  }
+
+}
+
+
+/* =============== Mobile Responsive =============== */
+
+@media (max-width: 768px) {
+
+  .ff-offer {
+    width: calc(100% - 24px);
+    grid-template-columns: 1fr;
+    min-height: auto;
+    margin: 35px auto;
+  }
+
+  .ff-offer-photos {
+    order: -1;
+    height: 350px;
+  }
+
+  .ff-offer-copy {
+    padding: 35px 20px;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ff-offer-copy p {
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+
+  .ff-offer-copy h2 {
+    font-size: 42px;
+    margin-bottom: 22px;
+  }
+
+  .ff-offer-copy .ff-light-button {
+    max-width: 300px;
+    font-size: 14px;
+  }
+
+}
+
+
+/* =============== Small Mobile =============== */
+
+@media (max-width: 480px) {
+
+  .ff-offer-photos {
+    height: 280px;
+  }
+
+  .ff-offer-copy h2 {
+    font-size: 34px;
+  }
+
+  .ff-offer-copy {
+    padding: 28px 18px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ff-offer-photos img,
+  .ff-offer-copy .ff-light-button {
+    transition: none;
+  }
+
+}/* =========================================
+   RELATED PRODUCTS & WISHLIST GRID
+========================================= */
+
+.ff-related {
+  width: 100%;
+  margin-top: 60px;
+  margin-bottom: 60px;
+}
+
+.ff-wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+  align-items: start;
+}
+
+.ff-wishlist-grid .ff-product-card {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ff-wishlist-grid .ff-product-image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.ff-wishlist-grid .ff-product-info {
+  padding: 12px;
+}
+
+.ff-related .ff-section-heading {
+  margin-bottom: 25px;
+}
+
+
+/* =========================================
+   ADD TO CART BUTTON
+========================================= */
+
+.ff-add-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+
+  padding: 12px 10px;
+  border: 1px solid #222222;
+  background-color: #222222;
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.ff-add-button:hover:not(:disabled) {
+  background-color: #444444;
+  border-color: #444444;
+}
+
+.ff-add-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ff-added {
+  font-size: 12px;
+  color: #15803d;
+  margin-top: 5px;
+}
+
+
+/* =========================================
+   REMOVE ADD TO CART ONLY FROM HOME PAGE
+========================================= */
+
+.lxcart1 .ff-add-button,
+.lxcart1 .ff-added,
+.boxofbs2 .ff-add-button,
+.boxofbs2 .ff-added {
+  display: none !important;
+}
+
+
+/* =========================================
+   PRODUCT REVIEW FORM
+========================================= */
+
+.ff-detail-review {
+  width: 100%;
+  margin: 45px 0;
+  padding: 30px;
+  border: 1px solid #e5e5e5;
+  background-color: #fafafa;
+  border-radius: 8px;
+}
+
+.ff-detail-review h2 {
+  font-size: 25px;
+  font-weight: 600;
+  color: #222222;
+  margin-bottom: 12px;
+}
+
+.ff-detail-review > p {
+  font-size: 14px;
+  color: #777777;
+  margin-bottom: 22px;
+}
+
+.ff-detail-review form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 700px;
+}
+
+.ff-detail-review label {
+  font-size: 15px;
+  font-weight: 500;
+  color: #333333;
+}
+
+.ff-detail-review select,
+.ff-detail-review textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #222222;
+  font-size: 14px;
+  outline: none;
+}
+
+.ff-detail-review select:focus,
+.ff-detail-review textarea:focus {
+  border-color: #777777;
+}
+
+.ff-detail-review textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.ff-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.ff-review-actions .ff-add-button {
+  width: auto;
+  min-width: 160px;
+}
+
+.ff-review-delete {
+  padding: 12px 20px;
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  color: #333333;
+  cursor: pointer;
+}
+
+.ff-review-delete:hover {
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+
+/* =========================================
+   HOME PAGE REVIEWS
+========================================= */
+
+.ff-review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ff-review,
+.ff-review-empty {
+  padding: 25px;
+  border: 1px solid #e5e5e5;
+  background-color: #fafafa;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.ff-review a,
+.ff-review-empty a {
+  color: #222222;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.ff-stars {
+  color: #c69c37;
+  font-size: 17px;
+}
+
+
+/* =========================================
+   MEN & WOMEN SEASON COLLECTION
+========================================= */
+
+.ff-season-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ff-season-card {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  background: #f5f5f5;
+}
+
+.ff-season-card img {
+  width: 100%;
+  height: 480px;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.4s ease;
+}
+
+.ff-season-card:hover img {
+  transform: scale(1.04);
+}
+
+.ff-season-card > div {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #222222;
+}
+
+.ff-season-card h3 {
+  font-size: 25px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.ff-season-card span {
+  font-size: 14px;
+}
+
+
+/* =========================================
+   WISHLIST NAVBAR ICON
+========================================= */
+
+.ff-wishlist-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 7px;
+  color: #222222;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.ff-wishlist-nav small {
+  font-size: 12px;
+  color: #aa4766;
+}
+
+.ff-wishlist-page {
+  min-height: 50vh;
+}
+
+.ff-detail-breadcrumb {
+  color: #777777;
+  font-size: 13px;
+  margin-bottom: 25px;
+  overflow-wrap: anywhere;
+}
+
+.ff-detail-breadcrumb a {
+  color: #333333;
+  text-decoration: none;
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 992px) {
+
+  .ff-wishlist-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .ff-season-card img {
+    height: 380px;
+  }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .ff-section {
+    width: calc(100% - 30px);
+    margin: 35px auto;
+  }
+
+  .ff-wishlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ff-related {
+    margin: 35px 0;
+  }
+
+  .ff-detail-review {
+    padding: 18px;
+    margin: 30px 0;
+  }
+
+  .ff-detail-review h2 {
+    font-size: 21px;
+  }
+
+  .ff-review-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ff-season-card img {
+    height: 300px;
+  }
+
+  .ff-season-card > div {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    padding: 12px;
+  }
+
+  .ff-season-card h3 {
+    font-size: 18px;
+  }
+
+  .ff-add-button {
+    font-size: 11px;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .ff-wishlist-grid {
+    gap: 10px;
+  }
+
+  .ff-wishlist-grid .ff-product-info {
+    padding: 9px;
+  }
+
+  .ff-review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ff-season-grid {
+    gap: 10px;
+  }
+
+  .ff-season-card img {
+    height: 240px;
+  }
+
+  .ff-season-card h3 {
+    font-size: 14px;
+  }
+
+  .ff-season-card span {
+    font-size: 11px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ff-season-card img,
+  .ff-add-button {
+    transition: none;
+  }
+
+}
+/* =========================================
+   CUSTOMER LOVE - REVIEW SECTION
+========================================= */
+
+.review-gallery,
+.review-gallery * {
+  box-sizing: border-box;
+}
+
+.review-gallery {
+  width: 85%;
+  max-width: 1440px;
+  margin: 80px auto;
+}
+
+
+/* ================= Heading ================= */
+
+.review-gallery-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.review-gallery-heading h2 {
+  color: #92969f;
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.review-gallery-heading h2 span {
+  color: #222222;
+  font-weight: 600;
+}
+
+.review-gallery-heading p {
+  font-size: 15px;
+  color: #666666;
+  margin-bottom: 5px;
+}
+
+.review-gallery-heading small {
+  color: #888888;
+  font-size: 12px;
+}
+
+
+/* ================= Slider ================= */
+
+.review-gallery-slider {
+  position: relative;
+  width: 100%;
+  padding: 0 55px;
+}
+
+.review-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  animation: galleryReviewFade 0.5s ease;
+}
+
+
+/* ================= Review Card ================= */
+
+.review-gallery-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid #e4e4e4;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+
+.review-gallery-card:hover {
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ================= Product Image ================= */
+
+.review-gallery-image {
+  display: block;
+  width: 100%;
+  height: 300px;
+  overflow: hidden;
+  background: #f4f4f4;
+}
+
+.review-gallery-image img,
+.review-gallery-image .ff-image-missing {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 0.4s ease;
+}
+
+.review-gallery-image:hover img {
+  transform: scale(1.04);
+}
+
+
+/* ================= Review Content ================= */
+
+.review-gallery-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 25px;
+}
+
+.review-gallery-stars {
+  color: #c99e35;
+  font-size: 22px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.review-gallery-title {
+  color: #222222;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+.review-gallery-title:hover {
+  color: #a56880;
+}
+
+.review-gallery-message {
+  font-size: 15px;
+  color: #666666;
+  line-height: 1.8;
+  margin-bottom: 22px;
+  overflow-wrap: anywhere;
+}
+
+
+/* ================= Customer Profile ================= */
+
+.review-gallery-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #eeeeee;
+  padding-top: 18px;
+  margin-top: auto;
+}
+
+.review-gallery-avatar {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  background: #eadbd5;
+  color: #333333;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.review-gallery-user h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #222222;
+  margin: 0 0 4px;
+}
+
+.review-gallery-user p {
+  font-size: 12px;
+  color: #888888;
+  margin: 0;
+}
+
+
+/* ================= Navigation Arrows ================= */
+
+.review-gallery-arrow {
+  position: absolute;
+  top: 45%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border: 1px solid #dddddd;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #222222;
+  font-size: 17px;
+  cursor: pointer;
+  z-index: 2;
+  transition: 0.3s ease;
+}
+
+.review-gallery-prev {
+  left: 0;
+}
+
+.review-gallery-next {
+  right: 0;
+}
+
+.review-gallery-arrow:hover {
+  background: #222222;
+  color: #ffffff;
+}
+
+
+/* ================= Pause Button ================= */
+
+.review-gallery-pause {
+  display: block;
+  margin: 20px auto 0;
+  padding: 6px 15px;
+  background: #ffffff;
+  color: #444444;
+  border: 1px solid #dddddd;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+
+/* ================= Empty State ================= */
+
+.review-gallery-empty {
+  padding: 40px 20px;
+  text-align: center;
+  background: #f8f5f2;
+  border-radius: 8px;
+}
+
+.review-gallery-empty a {
+  color: #222222;
+}
+
+
+/* ================= Animation ================= */
+
+@keyframes galleryReviewFade {
+
+  from {
+    opacity: 0;
+    transform: translateX(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+}
+
+
+/* ================= Tablet ================= */
+
+@media (max-width: 992px) {
+
+  .review-gallery {
+    width: 92%;
+    margin: 55px auto;
+  }
+
+  .review-gallery-grid {
+    gap: 15px;
+  }
+
+  .review-gallery-image {
+    height: 250px;
+  }
+
+  .review-gallery-content {
+    padding: 18px;
+  }
+
+}
+
+
+/* ================= Mobile ================= */
+
+@media (max-width: 768px) {
+
+  .review-gallery {
+    width: calc(100% - 24px);
+    margin: 40px auto;
+  }
+
+  .review-gallery-slider {
+    padding: 0 38px;
+  }
+
+  .review-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .review-gallery-card:nth-child(2) {
+    display: none;
+  }
+
+  .review-gallery-image {
+    height: 240px;
+  }
+
+  .review-gallery-title {
+    font-size: 17px;
+  }
+
+  .review-gallery-stars {
+    font-size: 19px;
+  }
+
+  .review-gallery-arrow {
+    width: 30px;
+    height: 30px;
+    font-size: 13px;
+  }
+
+  .review-gallery-content {
+    padding: 18px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .review-gallery-grid {
+    animation: none;
+  }
+
+  .review-gallery-card,
+  .review-gallery-image img,
+  .review-gallery-arrow {
+    transition: none;
+  }
+
+}

@@ -1,0 +1,21 @@
+const express=require("express");
+const crypto=require("node:crypto");
+const path=require("node:path");
+const fs=require("node:fs/promises");
+const {requireAdmin}=require("../middleware/admin");
+const router=express.Router();
+const directory=path.join(__dirname,"../uploads");
+router.post("/",requireAdmin,express.raw({type:["image/png","image/jpeg","image/webp"],limit:"5mb"}),async(req,res)=>{
+  const b=req.body;
+  if(!Buffer.isBuffer(b)||b.length<12)return res.status(400).json({message:"Choose a PNG, JPEG or WebP image."});
+  let ext;
+  if(b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])))ext="png";
+  if(b[0]===255&&b[1]===216&&b[2]===255)ext="jpg";
+  if(b.toString("ascii",0,4)==="RIFF"&&b.toString("ascii",8,12)==="WEBP")ext="webp";
+  if(!ext)return res.status(400).json({message:"Invalid or unsupported image file."});
+  const filename=crypto.randomUUID()+"."+ext;
+  await fs.mkdir(directory,{recursive:true});
+  await fs.writeFile(path.join(directory,filename),b);
+  res.status(201).json({image:"/uploads/"+filename});
+});
+module.exports=router;

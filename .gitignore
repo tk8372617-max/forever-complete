@@ -1,0 +1,10 @@
+node_modules/
+build/
+dist/
+.env
+.env.local
+runtime.json
+runtime.json.tmp
+*.log
+!.env.example
+Backend/uploads/

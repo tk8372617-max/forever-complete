@@ -1,0 +1,325 @@
+/* Standalone Forever homepage hero. No global CSS overrides. */
+.forever-campaign,
+.forever-campaign * {
+  box-sizing: border-box;
+  font-family: Outfit, Arial, sans-serif;
+}
+
+.forever-campaign {
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: #222125;
+}
+
+.forever-campaign .campaign-slide {
+  --campaign-bg: #222125;
+  --campaign-accent: #edc2cb;
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  min-height: clamp(430px, 35vw, 690px);
+  background: var(--campaign-bg);
+  animation: campaign-reveal 0.42s ease-out;
+}
+
+.forever-campaign .campaign-denim {
+  --campaign-bg: #25333e;
+  --campaign-accent: #c5d7ee;
+}
+
+.forever-campaign .campaign-arrivals {
+  --campaign-bg: #422e38;
+  --campaign-accent: #f5d6dd;
+}
+
+.forever-campaign .campaign-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 64px 30px 90px max(72px, 7.5vw);
+}
+
+.forever-campaign .campaign-eyebrow {
+  margin: 0;
+  font-family: inherit;
+  color: var(--campaign-accent);
+  font-size: clamp(11px, 1vw, 16px);
+  letter-spacing: 0.15em;
+  font-weight: 600;
+}
+
+.forever-campaign .campaign-copy h1 {
+  margin: 0;
+  color: white;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 800;
+  font-size: clamp(36px, 5vw, 100px);
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  overflow-wrap: normal;
+}
+
+.forever-campaign .campaign-description {
+  margin: 0;
+  color: #f4eef2;
+  font-size: clamp(14px, 1.35vw, 22px);
+  line-height: 1.5;
+}
+
+.forever-campaign .campaign-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 10px;
+  padding: 13px 22px;
+  border: 1px solid white;
+  background: white;
+  color: #222125;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: background 180ms, color 180ms;
+}
+
+.forever-campaign .campaign-link:hover {
+  background: transparent;
+  color: #fff;
+  text-decoration: none;
+}
+
+.forever-campaign .campaign-photos {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  min-width: 0;
+  gap: 6px;
+  padding: 22px 22px 22px 0;
+}
+
+.forever-campaign .campaign-photo {
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  background: #eae9e8;
+}
+
+.forever-campaign .campaign-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.forever-campaign .campaign-photo-secondary {
+  margin-top: 48px;
+  margin-bottom: 48px;
+}
+
+.forever-campaign .campaign-arrow,
+.forever-campaign .campaign-play,
+.forever-campaign .campaign-dot {
+  appearance: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: white;
+}
+
+.forever-campaign .campaign-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff66;
+  border-radius: 50%;
+  background: #1b1b1bb3;
+  z-index: 2;
+  transition: background 180ms;
+}
+
+.forever-campaign .campaign-arrow:hover {
+  background: #111;
+}
+
+.forever-campaign .campaign-prev {
+  left: 16px;
+}
+
+.forever-campaign .campaign-next {
+  right: 16px;
+}
+
+.forever-campaign .campaign-arrow span {
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-right: 2px solid white;
+  border-top: 2px solid white;
+  transform: translateX(-2px) rotate(45deg);
+}
+
+.forever-campaign .campaign-prev span {
+  transform: translateX(2px) rotate(-135deg);
+}
+
+.forever-campaign .campaign-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 15px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #111c;
+  border-radius: 30px;
+  padding: 3px 10px;
+  z-index: 2;
+}
+
+.forever-campaign .campaign-dots {
+  display: flex;
+  align-items: center;
+}
+
+.forever-campaign .campaign-dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 34px;
+  background: transparent;
+}
+
+.forever-campaign .campaign-dot::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: 1px solid white;
+  border-radius: 8px;
+  transition: width 180ms;
+}
+
+.forever-campaign .campaign-dot.is-active::after {
+  width: 20px;
+  background: #fff;
+}
+
+.forever-campaign .campaign-play {
+  background: transparent;
+  width: 28px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+
+.forever-campaign .campaign-pause-icon {
+  width: 9px;
+  height: 12px;
+  border-left: 3px solid #fff;
+  border-right: 3px solid #fff;
+}
+
+.forever-campaign .campaign-play-icon {
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 9px solid #fff;
+}
+
+.forever-campaign .campaign-link-icon {
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.forever-campaign :is(button, a):focus-visible {
+  outline: 2px solid #ffc0d4;
+  outline-offset: 3px;
+}
+
+@keyframes campaign-reveal {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .forever-campaign .campaign-slide {
+    min-height: 420px;
+    grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+  }
+  .forever-campaign .campaign-copy {
+    padding: 45px 20px 72px 62px;
+  }
+  .forever-campaign .campaign-copy h1 {
+    font-size: clamp(32px, 5.2vw, 50px);
+  }
+  .forever-campaign .campaign-photos {
+    padding: 14px 14px 14px 0;
+  }
+  .forever-campaign .campaign-arrow {
+    width: 38px;
+    height: 38px;
+  }
+  .forever-campaign .campaign-prev { left: 10px; }
+  .forever-campaign .campaign-next { right: 10px; }
+}
+
+@media (max-width: 600px) {
+  .forever-campaign .campaign-slide {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .forever-campaign .campaign-photos {
+    order: -1;
+    height: clamp(240px, 78vw, 390px);
+    padding: 10px 10px 0;
+    gap: 5px;
+  }
+  .forever-campaign .campaign-photo-secondary {
+    margin-top: 25px;
+    margin-bottom: 0;
+  }
+  .forever-campaign .campaign-copy {
+    padding: 26px 24px 70px;
+    gap: 12px;
+    text-align: center;
+    align-items: center;
+  }
+  .forever-campaign .campaign-copy h1 {
+    font-size: clamp(35px, 10vw, 58px);
+  }
+  .forever-campaign .campaign-link {
+    margin-top: 5px;
+  }
+  .forever-campaign .campaign-arrow {
+    top: calc(clamp(240px, 78vw, 390px) / 2);
+  }
+  .forever-campaign .campaign-controls {
+    bottom: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forever-campaign .campaign-slide {
+    animation: none;
+  }
+  .forever-campaign * {
+    transition: none !important;
+  }
+}

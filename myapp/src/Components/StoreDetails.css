@@ -1,0 +1,150 @@
+/* Scoped Forever storefront design */
+.ff-product-card, .ff-product-card *, .ff-section, .ff-section *,
+.ff-offer, .ff-offer *, .ff-wishlist-nav {
+  box-sizing: border-box;
+  font-family: Outfit, Arial, sans-serif;
+}
+.ff-section { width: 85%; max-width: 1440px; margin: 68px auto; }
+.ff-section-heading { margin-bottom: 22px; }
+.ff-section-heading h1, .ff-section-heading h2 {
+  margin: 0; color: #92969f; font-size: clamp(23px, 2.5vw, 36px); font-weight: 500;
+}
+.ff-section-heading h1 span, .ff-section-heading h2 span { color: #252525; font-weight: 600; }
+.ff-section-heading p { color: #696969; margin: 8px 0 0; font-size: 14px; }
+.ff-product-card {
+  display: flex; flex-direction: column; width: 100%; min-width: 0; margin: 0 !important;
+  border: 1px solid #e3e3e3; background: #fff; color: #222; text-decoration: none;
+}
+.ff-product-card .ff-product-media { position: relative; background: #f2f1ef; overflow: hidden; }
+.ff-product-card .ff-product-media > a { display: block; overflow: hidden; text-decoration: none; }
+.ff-product-card .ff-product-image, .ff-product-card .ff-image-missing {
+  width: 100%; aspect-ratio: 4/5; display: block; object-fit: cover; object-position: center top;
+  transition: transform .3s ease;
+}
+.ff-product-card .ff-product-media > a:hover img { transform: scale(1.05); }
+.ff-image-missing { display: grid !important; place-items: center; min-height: 80px; background: #efefed; color: #777; font-size: 12px; }
+.ff-save-button {
+  position: absolute; top: 9px; right: 9px; width: 38px; height: 38px; display: grid; place-items: center;
+  border: 1px solid #ddd; border-radius: 50%; background: #fff; color: #282828; padding: 0; z-index: 1;
+}
+.ff-heart-icon { font: 27px/1 Arial, sans-serif; color: inherit; }
+.ff-save-button.ff-is-saved { color: #aa4766; }
+.ff-product-sale { position: absolute; top: 10px; left: 9px; background: #252525; color: white; padding: 5px 8px; font-size: 11px; }
+.ff-product-card .ff-product-info { padding: 12px; display: flex; flex-direction: column; gap: 9px; }
+.ff-product-card .ff-product-name { min-height: 2.65em; color: #282828; font-size: clamp(12px,1.08vw,16px); line-height: 1.35; text-decoration: none; overflow-wrap: anywhere; }
+.ff-product-card .ff-product-name:hover { text-decoration: underline; }
+.ff-product-prices { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.ff-product-card .ff-product-prices strong { font-size: 15px; color: #171717; font-weight: 600; margin: 0; }
+.ff-product-prices del, .ff-detail-price del { color: #787878; font-weight: 400; font-size: 0.8em; }
+.ff-product-rating, .ff-stars { color: #916220; font-size: 13px; }
+.ff-add-button {
+  display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 42px;
+  background: #252525; border: 1px solid #252525; color: white; font-size: 12px; font-weight: 600; letter-spacing: .035em;
+  padding: 9px 7px; transition: background .2s; text-align: center;
+}
+.ff-add-button:hover:not(:disabled) { background: #55444a; }
+.ff-add-button:disabled { opacity: .55; cursor: not-allowed; }
+.ff-added { display: block; color: #357044; font-size: 12px; min-height: 16px; overflow-wrap: anywhere; }
+.ff-product-card :is(a,button):focus-visible, .ff-section :is(a,button,input,textarea,select):focus-visible, .ff-offer a:focus-visible {
+  outline: 2px solid #9b5975; outline-offset: 3px;
+}
+.ff-offer {
+  display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  width: 85%; max-width: 1440px; margin: 60px auto; min-height: 340px; color: #fff; background: #38302e;
+}
+.ff-offer-copy { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: clamp(26px,5vw,76px); }
+.ff-offer-copy p { font-size: 12px; letter-spacing: .15em; color: #f3c7d1; margin: 0 0 15px; }
+.ff-offer-copy h2 { font: 700 clamp(30px,4.2vw,70px)/1.05 Arial,sans-serif; letter-spacing: -.045em; margin: 0 0 28px; color: white; }
+.ff-light-button { display: inline-flex; align-items: center; gap: 14px; padding: 13px 18px; color: #282828; background: #fff; font-size: 12px; font-weight: 600; text-decoration: none; }
+.ff-light-button:hover { color: #282828; background: #f4d9de; }
+.ff-offer-photos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 5px; min-height: 340px; padding: 14px 14px 14px 0; }
+.ff-offer-photos img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center top; }
+.ff-season-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.ff-season-card { display: grid; grid-template-columns: 1fr; position: relative; overflow: hidden; min-height: 350px; background: #e8e7e4; text-decoration: none; }
+.ff-season-card img { width: 100%; height: clamp(300px,36vw,540px); object-fit: cover; object-position: center 18%; display: block; transition: transform .3s; }
+.ff-season-card:hover img { transform: scale(1.035); }
+.ff-season-card > div { position: absolute; bottom: 18px; left: 18px; right: 18px; background: rgba(255,255,255,.97); padding: 20px; color: #272727; }
+.ff-season-card h3 { margin: 0 0 6px; font-size: clamp(16px,2vw,28px); font-weight: 600; }
+.ff-season-card span { font-size: 13px; }
+.ff-review-grid, .ff-wishlist-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.ff-review-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.ff-review, .ff-review-empty { padding: 22px; background: #f7f5f3; border: 1px solid #e8e5e2; overflow-wrap: anywhere; }
+.ff-review p { margin: 8px 0; }
+.ff-review a, .ff-review-empty a { color: #282828; font-weight: 600; }
+.ff-review-empty p { margin: 0 0 12px; }
+.ff-wishlist-page { min-height: 45vh; }
+.ff-wishlist-nav { display: inline-flex; align-items: center; gap: 1px; padding: 8px; color: #282828; text-decoration: none; white-space: nowrap; }
+.ff-wishlist-nav .ff-heart-icon { font-size: 26px; }
+.ff-wishlist-nav small { color: #956078; font-size: 11px; }
+.ff-detail-breadcrumb { font-size: 12px; color: #646464; overflow-wrap: anywhere; margin-bottom: 18px; }
+.ff-detail-breadcrumb a { color: #333; }
+.ff-detail-layout { display: grid; grid-template-columns: minmax(0,48fr) minmax(0,52fr); gap: 40px; }
+.ff-detail-photo { min-width: 0; position: relative; align-self: start; background: #f2f1ee; }
+.ff-detail-photo > img, .ff-detail-photo > .ff-image-missing { width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: center top; display: block; }
+.ff-detail-info { min-width: 0; padding: 24px 0; }
+.ff-detail-category { color: #746a6c; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; }
+.ff-detail-info h1 { font-weight: 600; color: #252525; font-size: clamp(26px,3vw,43px); line-height: 1.14; overflow-wrap: anywhere; }
+.ff-detail-price { font-size: 28px; font-weight: 600; margin: 20px 0; }
+.ff-detail-description { color: #555; line-height: 1.6; overflow-wrap: anywhere; }
+.ff-stock { font-size: 14px; color: #4e4e4e; }
+.ff-detail-qty { display: flex; align-items: center; gap: 15px; margin: 20px 0; }
+.ff-detail-qty > div { display: flex; align-items: center; border: 1px solid #d7d7d7; }
+.ff-detail-qty button { width: 42px; height: 40px; border: 0; background: #f3f2f0; color: #222; }
+.ff-detail-qty button:disabled { opacity: .5; }
+.ff-detail-qty > div span { min-width: 40px; text-align: center; }
+.ff-detail-add { max-width: 420px; min-height: 50px; }
+.ff-detail-notes { border-top: 1px solid #ddd; margin-top: 24px; padding-top: 18px; color: #555; }
+.ff-detail-notes a, .ff-detail-info .ff-added a { color: inherit; }
+.ff-detail-sizes { display: grid; gap: 8px; }
+.ff-detail-sizes > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.ff-detail-sizes > div span { border: 1px solid #ddd; padding: 6px 12px; }
+.ff-detail-sizes small { color: #666; }
+.ff-detail-review { margin: 42px 0; background: #f8f7f5; border: 1px solid #e5e2de; padding: 24px; }
+.ff-detail-review h2 { font-size: 23px; }
+.ff-detail-review > p { color: #666; font-size: 14px; }
+.ff-detail-review form { display: grid; gap: 8px; max-width: 640px; }
+.ff-detail-review textarea, .ff-detail-review select { border: 1px solid #ccc; background: white; color: #222; padding: 10px; width: 100%; resize: vertical; }
+.ff-detail-review label { font-size: 14px; }
+.ff-review-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.ff-review-actions .ff-add-button { width: auto; min-width: 150px; }
+.ff-review-delete { border: 1px solid #aaa; padding: 8px 12px; color: #333; background: white; }
+.ff-budget-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 0; font-size: 13px; color: #333; }
+.ff-budget-filter button { border: 1px solid #aaa; padding: 5px 10px; color: #333; background: white; }
+@media(max-width: 1000px) {
+  .ff-wishlist-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .ff-detail-layout { gap: 24px; }
+}
+@media(max-width: 768px) {
+  .ff-section,.ff-offer { width: calc(100% - 32px); margin: 42px auto; }
+  .ff-offer { grid-template-columns: 1fr; }
+  .ff-offer-copy { padding: 32px 24px; }
+  .ff-offer-photos { height: 300px; min-height: 0; padding: 0 10px 10px; }
+  .ff-review-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ff-detail-layout { grid-template-columns: 1fr; gap: 10px; }
+  .ff-detail-photo > img { max-height: 560px; }
+  .ff-season-card { min-height: 240px; }
+  .ff-season-card img { height: 310px; }
+  .ff-season-card > div { padding: 14px; left: 9px; right: 9px; bottom: 9px; }
+}
+@media(max-width: 480px) {
+  .ff-section,.ff-offer { width: calc(100% - 24px); margin: 30px auto; }
+  .ff-wishlist-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .ff-season-grid { gap: 9px; }
+  .ff-season-card img { height: 250px; }
+  .ff-season-card > div { padding: 10px 8px; }
+  .ff-season-card h3 { font-size: 14px; }
+  .ff-season-card span { font-size: 11px; }
+  .ff-review-grid { grid-template-columns: 1fr; }
+  .ff-product-card .ff-product-info { padding: 9px; }
+  .ff-save-button { width: 34px; height: 34px; top: 6px; right: 6px; }
+  .ff-heart-icon { font-size: 24px; }
+  .ff-add-button { font-size: 10px; }
+  .ff-wishlist-nav { padding: 3px; }
+  .ff-wishlist-nav .ff-heart-icon { font-size: 23px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .ff-product-card .ff-product-image, .ff-season-card img { transition: none; }
+}
+
+.ff-offer-photos.ff-offer-single { grid-template-columns: 1fr; }
+

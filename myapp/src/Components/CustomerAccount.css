@@ -1,0 +1,174 @@
+/* Forever account and order tracking — isolated from storefront/cart CSS */
+.fca-shell, .fca-shell * { box-sizing: border-box; }
+.fca-shell {
+  width: min(88%, 1320px);
+  margin: 45px auto 90px;
+  color: #242424;
+  font-family: Outfit, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.fca-shell h1, .fca-shell h2, .fca-shell h3, .fca-shell p { margin: 0; }
+.fca-shell a { color: inherit; text-decoration: none; }
+.fca-shell button { font: inherit; cursor: pointer; }
+.fca-shell button:disabled { cursor: not-allowed; opacity: .55; }
+.fca-shell :is(a,button,input,select):focus-visible {
+  outline: 2px solid #9d627b;
+  outline-offset: 3px;
+}
+.fca-shell .fca-primary, .fca-shell .fca-secondary {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; border: 1px solid #242424; padding: 11px 19px;
+  font-size: 12px; font-weight: 600; letter-spacing: .04em; text-align: center;
+  text-decoration: none; border-radius: 0;
+}
+.fca-shell .fca-primary { color: white; background: #242424; }
+.fca-shell .fca-primary:not(:disabled):hover { background: #494949; }
+.fca-shell .fca-secondary { background: #fff; color: #242424; }
+.fca-shell .fca-secondary:hover { background: #f5f4f1; }
+.fca-shell .fca-error { padding: 12px 14px; margin: 12px 0; background: #fff0ef; color: #992c2c; border: 1px solid #f3d1ce; overflow-wrap: anywhere; }
+.fca-message { padding: 26px; border: 1px solid #e1dfda; background: #faf9f7; text-align: center; min-height: 120px; }
+.fca-message .fca-primary { margin-top: 16px; }
+
+/* Sign in and registration */
+.fca-auth {
+  max-width: 1060px;
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  border: 1px solid #e1dfdb;
+  background: #fff;
+  min-height: 600px;
+}
+.fca-auth-image { min-width: 0; min-height: 100%; background: #f8d9d4; overflow: hidden; }
+.fca-auth-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 55% center; }
+.fca-auth-copy { padding: clamp(26px,4vw,54px); align-self: center; min-width: 0; }
+.fca-auth-copy .fca-back { display: inline-block; font-size: 13px; color: #777; margin-bottom: 24px; }
+.fca-auth-copy h1 { font-size: clamp(27px,3.5vw,37px); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
+.fca-auth-copy > p { color: #666; line-height: 1.6; margin-top: 12px; font-size: 14px; }
+.fca-form { margin-top: 24px; display: flex; flex-direction: column; }
+.fca-form label { font-size: 13px; font-weight: 600; margin: 10px 0 7px; }
+.fca-form input, .fca-select {
+  background: #fff; color: #242424; border: 1px solid #cfcfcb;
+  border-radius: 0; display: block; width: 100%; min-width: 0;
+  padding: 13px 12px; min-height: 45px; font: inherit;
+}
+.fca-form .fca-password { position: relative; }
+.fca-password input { padding-right: 64px; }
+.fca-password button { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); border: none; background: transparent; color: #555; font-size: 12px; padding: 5px; }
+.fca-form .fca-primary { margin-top: 24px; }
+.fca-auth-copy .fca-auth-switch { margin-top: 25px; font-size: 14px; }
+.fca-auth-switch a { color: #242424; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Account layout */
+.fca-breadcrumb { color: #777; font-size: 13px; margin-bottom: 24px; }
+.fca-breadcrumb a:hover { text-decoration: underline; }
+.fca-dashboard { display: grid; grid-template-columns: 250px minmax(0,1fr); gap: 34px; align-items: start; }
+.fca-sidebar { border: 1px solid #e4e1dc; background: #faf9f7; padding: 16px; }
+.fca-member { display: flex; align-items: center; gap: 11px; padding: 12px 6px 22px; border-bottom: 1px solid #e4e1dc; }
+.fca-member > div:last-child { min-width: 0; }
+.fca-avatar { display: grid; place-items: center; flex: 0 0 42px; height: 42px; border-radius: 50%; background: #eadfe3; color: #67354b; font-size: 18px; font-weight: 600; }
+.fca-member strong { font-size: 15px; overflow-wrap: anywhere; }
+.fca-member small { color: #737373; display: block; font-size: 12px; overflow-wrap: anywhere; margin-top: 3px; }
+.fca-sidebar nav { display: flex; flex-direction: column; gap: 5px; padding-top: 14px; }
+.fca-sidebar nav a, .fca-sidebar nav button {
+  display: flex; align-items: center; text-align: left;
+  padding: 12px 13px; min-height: 46px; font-size: 14px;
+  background: transparent; border: 0; color: #353535;
+}
+.fca-sidebar nav a.active { background: #282828; color: #fff; font-weight: 600; }
+.fca-sidebar nav a:not(.active):hover, .fca-sidebar nav button:hover { background: #eeece8; }
+.fca-content { min-width: 0; }
+.fca-refresh { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 16px; margin-bottom: 18px; font-size: 13px; }
+.fca-refresh a { text-decoration: underline; text-underline-offset: 4px; color: #626262; }
+.fca-refresh button { border: 1px solid #dedbd6; background: #fff; color: #363636; padding: 8px 13px; font-size: 12px; }
+.fca-page-head { margin-bottom: 25px; }
+.fca-page-head h1 { font-size: clamp(27px,3vw,38px); font-weight: 600; letter-spacing: -.03em; line-height: 1.2; overflow-wrap: anywhere; }
+.fca-page-head p { margin-top: 8px; color: #737373; font-size: 14px; }
+.fca-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin-bottom: 28px; }
+.fca-stats a { background: #f7f6f3; border: 1px solid #e6e2de; padding: 20px; }
+.fca-stats a:hover { border-color: #999; }
+.fca-stats span { display: block; font-size: 13px; color: #626262; }
+.fca-stats strong { display: block; font-size: 31px; font-weight: 500; line-height: 1.3; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.fca-profile, .fca-order, .fca-track { border: 1px solid #e4e1dc; background: #fff; padding: 22px; margin-bottom: 25px; }
+.fca-section-head { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+.fca-section-head h2 { font-size: 20px; font-weight: 600; }
+.fca-section-head a { font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+.fca-profile dl { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.3fr) minmax(0,.8fr); gap: 15px; margin: 0; }
+.fca-profile dt { color: #777; font-size: 12px; font-weight: 400; }
+.fca-profile dd { font-size: 14px; font-weight: 500; margin: 5px 0 0; overflow-wrap: anywhere; }
+
+/* Order cards */
+.fca-order-head, .fca-track-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-bottom: 17px; border-bottom: 1px solid #e8e6e2; }
+.fca-order-head h3, .fca-track-head h2 { font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+.fca-order-head p, .fca-track-head p { color: #777; font-size: 12px; margin-top: 4px; }
+.fca-status { font-size: 12px; font-weight: 500; background: #efefed; color: #494949; padding: 5px 10px; border-radius: 3px; }
+.fca-status-pending { background: #f9ecd1; color: #785318; }
+.fca-status-confirmed { background: #eee9ff; color: #59428d; }
+.fca-status-shipped { background: #e5eef9; color: #31577e; }
+.fca-status-delivered { background: #e6f3e8; color: #30603b; }
+.fca-status-cancelled { background: #fce8e6; color: #982e2a; }
+.fca-lines { display: flex; flex-direction: column; }
+.fca-order-line { display: grid; grid-template-columns: 57px minmax(0,1fr) auto; align-items: center; gap: 13px; padding: 13px 0; border-bottom: 1px solid #efede9; }
+.fca-order-img { width: 57px; height: 68px; overflow: hidden; background: #f1efed; }
+.fca-order-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.fca-order-line strong { font-size: 14px; font-weight: 500; line-height: 1.4; display: block; overflow-wrap: anywhere; }
+.fca-order-line p { font-size: 12px; color: #777; margin-top: 4px; }
+.fca-order-line b { font-size: 14px; white-space: nowrap; }
+.fca-order-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 18px; }
+.fca-order-bottom small { color: #777; display: block; font-size: 12px; }
+.fca-order-bottom strong { font-size: 19px; }
+.fca-empty { text-align: center; padding: 38px 20px; background: #faf9f7; border: 1px solid #e8e4df; }
+.fca-empty h3 { font-size: 22px; font-weight: 500; }
+.fca-empty p { margin: 10px 0 22px; color: #777; font-size: 14px; }
+
+/* Live tracking */
+.fca-track-label { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 600; }
+.fca-select { margin-bottom: 20px; max-width: 100%; }
+.fca-steps { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; margin: 27px 0; padding: 0; }
+.fca-steps li { min-width: 0; position: relative; display: flex; flex-direction: column; gap: 12px; text-align: center; align-items: center; color: #929292; }
+.fca-steps li:not(:last-child)::after { content: ""; position: absolute; top: 18px; height: 2px; width: calc(100% - 38px); left: calc(50% + 19px); background: #dbd9d4; }
+.fca-steps li.is-complete:not(:last-child):has(+ .is-complete)::after { background: #51705a; }
+.fca-step-circle { width: 38px; height: 38px; border-radius: 50%; background: #f2f1ef; border: 1px solid #dedbd5; display: grid; place-items: center; font-size: 14px; font-weight: 600; z-index: 1; }
+.fca-steps li.is-complete { color: #284a34; }
+.fca-steps li.is-complete .fca-step-circle { background: #41684b; border-color: #41684b; color: #fff; }
+.fca-steps li[aria-current="step"] .fca-step-circle { outline: 3px solid #dce7df; outline-offset: 2px; }
+.fca-steps strong { font-size: 13px; display: block; }
+.fca-steps span { display: block; font-size: 11px; margin-top: 4px; }
+.fca-delivery { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 20px; padding-top: 19px; border-top: 1px solid #e8e6e2; }
+.fca-delivery h3 { font-size: 14px; font-weight: 600; margin-bottom: 7px; }
+.fca-delivery p { font-size: 13px; color: #666; white-space: pre-wrap; overflow-wrap: anywhere; }
+.fca-cancelled { background: #fff0ef; color: #992c2c; padding: 14px; margin: 20px 0 !important; font-size: 14px; }
+
+@media (max-width: 1000px) {
+  .fca-shell { width: 92%; }
+  .fca-dashboard { grid-template-columns: 210px minmax(0,1fr); gap: 22px; }
+  .fca-profile dl { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  .fca-shell { width: calc(100% - 30px); margin: 26px auto 55px; }
+  .fca-auth { grid-template-columns: minmax(0,1fr); min-height: auto; }
+  .fca-auth-image { height: 185px; min-height: 0; }
+  .fca-auth-image img { object-position: center 36%; }
+  .fca-auth-copy { padding: 25px; }
+  .fca-dashboard { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .fca-sidebar { padding: 12px; }
+  .fca-member { padding: 5px 3px 12px; }
+  .fca-sidebar nav { flex-direction: row; flex-wrap: wrap; gap: 4px; padding-top: 10px; }
+  .fca-sidebar nav a, .fca-sidebar nav button { padding: 8px 10px; min-height: 36px; font-size: 12px; }
+  .fca-stats { gap: 7px; }
+  .fca-stats a { padding: 13px; }
+  .fca-stats strong { font-size: 25px; }
+}
+@media (max-width: 440px) {
+  .fca-auth-copy, .fca-order, .fca-profile, .fca-track { padding: 17px; }
+  .fca-profile dl, .fca-delivery { grid-template-columns: minmax(0,1fr); gap: 13px; }
+  .fca-stats a { padding: 10px; }
+  .fca-stats span { font-size: 11px; }
+  .fca-steps { grid-template-columns: minmax(0,1fr); gap: 0; margin: 20px 0; }
+  .fca-steps li { flex-direction: row; text-align: left; gap: 13px; padding: 0 0 20px; }
+  .fca-steps li:last-child { padding-bottom: 0; }
+  .fca-steps li:not(:last-child)::after { left: 18px; top: 38px; width: 2px; height: 20px; }
+  .fca-order-line { grid-template-columns: 45px minmax(0,1fr) auto; gap: 8px; }
+  .fca-order-img { width: 45px; height: 57px; }
+  .fca-order-line strong, .fca-order-line b { font-size: 12px; }
+  .fca-order-bottom .fca-secondary { width: 100%; }
+}

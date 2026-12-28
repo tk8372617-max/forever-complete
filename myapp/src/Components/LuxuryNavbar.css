@@ -1,0 +1,225 @@
+/* Forever / Luxury Fashion Navbar — scoped styles */
+.ffl-navbar, .ffl-navbar *, .ffl-drawer, .ffl-drawer * {
+  box-sizing: border-box;
+  font-family: Outfit, Arial, sans-serif;
+}
+.ffl-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  width: 100%;
+  background: white;
+  color: #252525;
+  border-bottom: 1px solid #e7e4e1;
+}
+.ffl-navbar a, .ffl-navbar button, .ffl-drawer a {
+  color: inherit;
+  text-decoration: none;
+}
+.ffl-navbar a:focus-visible, .ffl-navbar button:focus-visible,
+.ffl-drawer a:focus-visible, .ffl-drawer button:focus-visible {
+  outline: 2px solid #a36b84;
+  outline-offset: 3px;
+}
+.ffl-navbar .ffl-announcement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 34px;
+  padding: 8px 12px;
+  background: #222120;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 1.1px;
+  text-align: center;
+}
+.ffl-announcement span { font-size: 15px; line-height: 1; }
+.ffl-announcement:hover span { transform: translateX(3px); }
+.ffl-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: min(88%, 1440px);
+  min-height: 82px;
+  margin: 0 auto;
+}
+.ffl-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+.ffl-actions-left { justify-content: flex-start; }
+.ffl-actions-right { justify-content: flex-end; gap: 19px; }
+.ffl-navbar .ffl-icon {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  min-width: 36px;
+  height: 42px;
+  padding: 4px;
+  color: #262626;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color .2s ease;
+}
+.ffl-navbar .ffl-icon:hover { color: #ac728b; }
+.ffl-icon img {
+  display: block;
+  width: 23px;
+  height: 25px;
+  object-fit: contain;
+}
+.ffl-icon .ff-heart-icon {
+  font: 30px/1 Arial, sans-serif;
+  display: block;
+}
+.ffl-menu-lines { width: 23px; display: grid; gap: 5px; }
+.ffl-menu-lines span { display: block; height: 1.5px; background: currentColor; }
+.ffl-search-label { font-size: 13px; letter-spacing: .25px; }
+.ffl-logo { display: block; width: clamp(144px, 16vw, 202px); }
+.ffl-logo img { display: block; width: 100%; height: auto; }
+.ffl-count {
+  position: absolute;
+  top: 3px;
+  right: -4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 3px;
+  border-radius: 12px;
+  background: #a66d88;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+}
+.ffl-sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+/* A distinct second row gives the shop a centered editorial appearance. */
+.ffl-category-nav { border-top: 1px solid #eeece9; overflow-x: auto; scrollbar-width: none; }
+.ffl-category-nav::-webkit-scrollbar { display: none; }
+.ffl-nav-list {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(26px, 4.2vw, 70px);
+  width: max-content;
+  min-width: 100%;
+  margin: 0 auto;
+  padding: 0 18px;
+  list-style: none;
+}
+.ffl-nav-list li { flex: 0 0 auto; margin: 0; padding: 0; }
+.ffl-navbar .ffl-nav-list a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 3px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.35px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color .2s ease;
+}
+.ffl-nav-list a::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  left: 3px;
+  right: 3px;
+  bottom: 0;
+  background: #aa748b;
+  transform: scaleX(0);
+  transition: transform .2s ease;
+}
+.ffl-navbar .ffl-nav-list a:hover,
+.ffl-navbar .ffl-nav-list a[aria-current="page"] { color: #92566e; }
+.ffl-nav-list a:hover::after,
+.ffl-nav-list a[aria-current="page"]::after { transform: scaleX(1); }
+/* Search is a real route-based search into the Collection page. */
+.ffl-search-panel { background: #faf9f7; border-top: 1px solid #ebe8e4; padding: 18px 16px; }
+.ffl-search-form {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: min(100%, 720px);
+  margin: 0 auto;
+}
+.ffl-search-form > img { width: 20px; height: 20px; object-fit: contain; flex: 0 0 auto; }
+.ffl-search-form input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  background: white;
+  border: 1px solid #d9d5d1;
+  border-radius: 0;
+  padding: 9px 13px;
+  font: inherit;
+  font-size: 14px;
+  color: #222;
+}
+.ffl-search-form input:focus { outline: 1px solid #a36b84; outline-offset: 1px; }
+.ffl-navbar .ffl-search-submit { min-height: 44px; padding: 10px 18px; background: #262626; color: #fff; border: 1px solid #262626; font-size: 12px; font-weight: 500; letter-spacing: .8px; }
+.ffl-navbar .ffl-search-close { flex: 0 0 30px; height: 44px; border: 0; background: transparent; font: 31px/1 Arial, sans-serif; cursor: pointer; }
+/* Desktop and mobile drawer: less common destinations stay here. */
+.ffl-drawer.offcanvas { --bs-offcanvas-width: min(370px, 92vw); color: #282828; background: white; }
+.ffl-drawer-heading { padding: 25px 24px 21px; border-bottom: 1px solid #e9e5e1; }
+.ffl-drawer-heading h2 { margin: 0; }
+.ffl-drawer-heading img { display: block; width: 158px; max-width: 100%; height: auto; }
+.ffl-drawer-body { padding: 12px 23px 28px; }
+.ffl-drawer .ffl-drawer-list { margin: 0; padding: 0; list-style: none; }
+.ffl-drawer-list li { margin: 0; padding: 0; }
+.ffl-drawer .ffl-drawer-list a { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 13px 0; border-bottom: 1px solid #eceae7; font-size: 15px; font-weight: 500; }
+.ffl-drawer .ffl-drawer-list a:hover { color: #a36b84; }
+.ffl-drawer-list a span { color: #999; }
+.ffl-drawer h3 { color: #85807e; margin: 25px 0 5px; font-size: 11px; font-weight: 600; letter-spacing: 1px; }
+@media (max-width: 850px) {
+  .ffl-main { width: 94%; min-height: 72px; }
+  .ffl-nav-list { gap: 28px; }
+  .ffl-actions { gap: 8px; }
+  .ffl-actions-right { gap: 10px; }
+}
+@media (max-width: 540px) {
+  .ffl-navbar .ffl-announcement { min-height: 30px; font-size: 10px; letter-spacing: .4px; gap: 7px; padding: 7px; }
+  .ffl-main { width: calc(100% - 20px); min-height: 63px; gap: 5px; }
+  .ffl-logo { width: clamp(108px, 31vw, 155px); }
+  .ffl-navbar .ffl-icon { min-width: 29px; padding: 2px; height: 37px; }
+  .ffl-icon img { width: 20px; height: 22px; }
+  .ffl-icon .ff-heart-icon { font-size: 26px; }
+  .ffl-menu-lines { width: 20px; gap: 4px; }
+  .ffl-search-label { display: none; }
+  .ffl-actions, .ffl-actions-right { gap: 4px; }
+  .ffl-count { min-width: 15px; height: 15px; top: 1px; right: -2px; font-size: 9px; }
+  .ffl-nav-list { min-width: 100%; justify-content: flex-start; gap: 19px; padding: 0 14px; }
+  .ffl-navbar .ffl-nav-list a { min-height: 41px; font-size: 10px; letter-spacing: .7px; }
+  .ffl-search-panel { padding: 11px 10px; }
+  .ffl-search-form { gap: 7px; }
+  .ffl-search-form > img { display: none; }
+  .ffl-search-form input { padding: 8px; font-size: 12px; }
+  .ffl-navbar .ffl-search-submit { padding: 8px 10px; font-size: 10px; }
+  .ffl-navbar .ffl-search-close { flex-basis: 23px; font-size: 25px; }
+}
+@media (max-width: 350px) {
+  .ffl-main { width: calc(100% - 14px); gap: 3px; }
+  .ffl-navbar .ffl-icon { min-width: 27px; }
+  .ffl-logo { width: 102px; }
+  .ffl-actions, .ffl-actions-right { gap: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ffl-navbar *, .ffl-drawer * { transition: none !important; }
+}

@@ -1,0 +1,10 @@
+import {useState} from "react";
+import {Navigate} from "react-router-dom";
+import {Eye,EyeOff,LockKeyhole} from "lucide-react";
+import {useAuth} from "../context/AuthContext";
+export default function Login(){
+ const {user,login}=useAuth(),[email,setEmail]=useState(""),[password,setPassword]=useState(""),[show,setShow]=useState(false),[error,setError]=useState(""),[loading,setLoading]=useState(false);
+ if(user)return <Navigate to="/" replace/>;
+ async function submit(e){e.preventDefault();setLoading(true);setError("");try{await login(email,password);}catch(err){setError(err.message);}finally{setLoading(false);}}
+ return <div className="login-shell"><div className="login-visual"><div className="login-visual-copy"><h2>Manage your Forever store.</h2><p>Catalog, inventory and orders — all in one place.</p></div></div><main className="login-main"><form className="login-card" onSubmit={submit}><img src="/forever-logo.png" alt="Forever" className="login-logo"/><span className="login-kicker"><LockKeyhole size={15}/> ADMIN WORKSPACE</span><h1>Sign in to admin</h1><p className="text-muted">Enter your administrator credentials.</p>{error&&<div className="alert alert-danger">{error}</div>}<label className="form-label" htmlFor="email">Email address</label><input className="form-control" id="email" type="email" required value={email} onChange={e=>setEmail(e.target.value)} placeholder="admin@example.com"/><label className="form-label mt-3" htmlFor="password">Password</label><div className="password-field"><input className="form-control" id="password" type={show?"text":"password"} required value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter password"/><button type="button" onClick={()=>setShow(v=>!v)} aria-label={show?"Hide password":"Show password"}>{show?<EyeOff size={19}/>:<Eye size={19}/>}</button></div><button className="btn btn-primary w-100 mt-4" disabled={loading}>{loading?"Signing in...":"Sign in"}</button><p className="small text-muted mt-4">For local setup, use the credentials from your backend terminal or .env configuration.</p></form></main></div>;
+}
